@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Key to Freedom — Be Hers Partnership</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --gold:        #C8A96A;
+      --gold-light:  #DEC08A;
+      --gold-pale:   #EDD9A8;
+      --bronze:      #B87333;
+      --bronze-mid:  #CD8E4A;
+      --silver:      #9FA0A4;
+      --silver-light:#BFC0C4;
+      --black:       #0C0C0C;
+      --charcoal:    #181818;
+      --char-mid:    #212121;
+      --char-light:  #2C2C2C;
+      --cream:       #F2EBE0;
+      --cream-dim:   #C8BEAF;
+      --muted:       #706B62;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: #FDFAF5;
+      color: #1A1511;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+
+    /* grain overlay */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      opacity: 0.015;
+      pointer-events: none;
+      z-index: 9000;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      padding: 1.5rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(to bottom, rgba(12,12,12,0.9) 0%, transparent 100%);
+    }
+
+    .nav-brand {
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+    }
+    .nav-brand img {
+      height: 36px;
+      width: auto;
+      mix-blend-mode: screen;
+      filter: invert(1);
+    }
+
+    .nav-action {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--cream-dim);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-action:hover { color: var(--gold); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 10rem 2rem 6rem;
+      background:
+        radial-gradient(ellipse 70% 55% at 50% 55%, rgba(200,169,106,0.07) 0%, transparent 65%),
+        var(--black);
+      position: relative;
+    }
+
+    /* decorative key SVG */
+    .hero-key-wrap {
+      margin-bottom: 3rem;
+      opacity: 0;
+      animation: rise 1s cubic-bezier(0.22,1,0.36,1) 0.1s forwards;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: rise 1s cubic-bezier(0.22,1,0.36,1) 0.25s forwards;
+    }
+
+    .hero-rule {
+      width: 1px;
+      height: 48px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      margin: 0 auto 2rem;
+      opacity: 0;
+      animation: rise 1s cubic-bezier(0.22,1,0.36,1) 0.55s forwards;
+    }
+
+    .hero-body {
+      max-width: 500px;
+      font-size: 0.82rem;
+      line-height: 2;
+      color: var(--muted);
+      letter-spacing: 0.03em;
+      opacity: 0;
+      animation: rise 1s cubic-bezier(0.22,1,0.36,1) 0.65s forwards;
+    }
+
+    .hero-cta {
+      margin-top: 2.5rem;
+      opacity: 0;
+      animation: rise 1s cubic-bezier(0.22,1,0.36,1) 0.8s forwards;
+    }
+
+    /* ── BUTTONS ── */
+    .btn {
+      display: inline-block;
+      padding: 0.9rem 2.8rem;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 1px solid var(--gold);
+      background: var(--gold);
+      color: var(--black);
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
+      outline: none;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    .btn:hover { background: var(--gold-light); border-color: var(--gold-light); }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--gold);
+    }
+    .btn-ghost:hover { background: rgba(200,169,106,0.08); }
+
+    .btn-bronze { background: var(--bronze); border-color: var(--bronze); color: #fff; }
+    .btn-bronze:hover { background: var(--bronze-mid); border-color: var(--bronze-mid); }
+
+    .btn-silver { background: var(--silver); border-color: var(--silver); color: var(--black); }
+    .btn-silver:hover { background: var(--silver-light); border-color: var(--silver-light); }
+
+    /* ── SECTION SHELL ── */
+    section { padding: 7rem 2rem; }
+
+    .label {
+      display: block;
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.9rem;
+    }
+
+    .heading {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: #1A1511;
+    }
+    .heading em { font-style: italic; color: var(--gold); font-weight: 400; }
+
+    .body-text {
+      font-size: 0.82rem;
+      line-height: 2;
+      color: var(--muted);
+      max-width: 520px;
+    }
+
+    /* ── WHY IT MATTERS ── */
+    .why {
+      background: #F2EAD8;
+      border-top: 1px solid rgba(200,169,106,0.1);
+      border-bottom: 1px solid rgba(200,169,106,0.1);
+    }
+
+    .why-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .why-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .stat-box {
+      border: 1px solid rgba(200,169,106,0.15);
+      padding: 1.5rem;
+    }
+
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 0.4rem;
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      line-height: 1.5;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+
+    .why-quote {
+      padding-top: 1rem;
+    }
+
+    .pull-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-style: italic;
+      font-weight: 300;
+      line-height: 1.55;
+      color: #1A1511;
+      border-left: 2px solid var(--gold);
+      padding-left: 1.75rem;
+      margin: 2rem 0;
+    }
+
+    .cycle-row {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      flex-wrap: wrap;
+      margin-top: 2.5rem;
+    }
+
+    .cycle-step {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+
+    .cycle-arrow {
+      font-size: 0.6rem;
+      color: var(--muted);
+      margin: 0 0.5rem;
+    }
+
+    /* ── HOW IT WORKS ── */
+    .how { background: #FDFAF5; }
+
+    .how-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      margin-top: 4rem;
+      position: relative;
+    }
+
+    .steps::before {
+      content: '';
+      position: absolute;
+      top: 27px;
+      left: calc(16.5% + 27px);
+      right: calc(16.5% + 27px);
+      height: 1px;
+      background: linear-gradient(90deg, rgba(200,169,106,0.5), rgba(200,169,106,0.1), rgba(200,169,106,0.5));
+    }
+
+    .step { padding: 0 2rem; }
+
+    .step-num {
+      width: 54px;
+      height: 54px;
+      border: 1px solid rgba(200,169,106,0.4);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      color: var(--gold);
+      background: #FDFAF5;
+    }
+
+    .step-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 400;
+      color: #1A1511;
+      margin-bottom: 0.5rem;
+    }
+
+    .step-desc {
+      font-size: 0.74rem;
+      color: var(--muted);
+      line-height: 1.85;
+      letter-spacing: 0.02em;
+    }
+
+    /* ── TIERS ── */
+    .tiers { background: #F2EAD8; }
+
+    .tiers-inner { max-width: 1100px; margin: 0 auto; }
+
+    .tiers-header { text-align: center; margin-bottom: 4.5rem; }
+
+    .tiers-note {
+      margin-top: 1rem;
+      font-size: 0.72rem;
+      color: var(--muted);
+      letter-spacing: 0.03em;
+    }
+
+    .tiers-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      align-items: stretch;
+    }
+
+    .tier-card {
+      background: #FFFFFF;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+      border: 1px solid rgba(0,0,0,0.07);
+      padding: 2.75rem 2rem 2rem;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .tier-card:hover { transform: translateY(-5px); }
+
+    .tier-card.bronze { border-color: rgba(184,115,51,0.3); }
+    .tier-card.bronze:hover { box-shadow: 0 24px 60px rgba(184,115,51,0.1); }
+
+    .tier-card.silver { border-color: rgba(159,160,164,0.3); }
+    .tier-card.silver:hover { box-shadow: 0 24px 60px rgba(159,160,164,0.08); }
+
+    .tier-card.gold {
+      border-color: rgba(200,169,106,0.4);
+      background: linear-gradient(150deg, #FFFFFF 0%, rgba(200,169,106,0.04) 100%);
+    }
+    .tier-card.gold:hover { box-shadow: 0 24px 60px rgba(200,169,106,0.14); }
+
+    .tier-badge {
+      position: absolute;
+      top: -1px; left: 50%; transform: translateX(-50%);
+      background: var(--gold);
+      color: var(--black);
+      font-size: 0.55rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 0.3rem 1.25rem;
+      white-space: nowrap;
+    }
+
+    .tier-icon { display: block; margin: 0 auto 1.75rem; }
+
+    .tier-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      text-align: center;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.2rem;
+    }
+    .tier-name.bronze { color: var(--bronze-mid); }
+    .tier-name.silver { color: var(--silver-light); }
+    .tier-name.gold   { color: var(--gold); }
+
+    .tier-cadence {
+      text-align: center;
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .tier-price {
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 3.2rem;
+      font-weight: 900;
+      color: #1A1511;
+      line-height: 1;
+      margin-bottom: 0.25rem;
+    }
+    .tier-price sup {
+      font-size: 1.2rem;
+      vertical-align: super;
+      font-weight: 400;
+      color: var(--cream-dim);
+    }
+
+    .tier-divider {
+      height: 1px;
+      margin: 1.75rem 0;
+    }
+    .bronze .tier-divider { background: linear-gradient(90deg, transparent, rgba(184,115,51,0.5), transparent); }
+    .silver .tier-divider { background: linear-gradient(90deg, transparent, rgba(159,160,164,0.4), transparent); }
+    .gold   .tier-divider { background: linear-gradient(90deg, transparent, rgba(200,169,106,0.6), transparent); }
+
+    .tier-supports {
+      text-align: center;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .bronze .tier-supports { color: var(--bronze-mid); }
+    .silver .tier-supports { color: var(--silver); }
+    .gold   .tier-supports { color: var(--gold); }
+
+    .tier-pledge {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1rem;
+      line-height: 1.6;
+      color: #2C2521;
+      text-align: center;
+      margin-bottom: 1.75rem;
+      padding: 0 0.25rem;
+    }
+
+    .tier-includes {
+      list-style: none;
+      margin-bottom: 2rem;
+      flex: 1;
+    }
+
+    .tier-includes li {
+      font-size: 0.74rem;
+      color: var(--muted);
+      padding: 0.5rem 0 0.5rem 1.25rem;
+      position: relative;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+      line-height: 1.5;
+      letter-spacing: 0.02em;
+    }
+
+    .tier-includes li::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 50%;
+      transform: translateY(-50%);
+      width: 4px; height: 4px;
+      border-radius: 50%;
+    }
+    .bronze .tier-includes li::before { background: var(--bronze-mid); }
+    .silver .tier-includes li::before { background: var(--silver); }
+    .gold   .tier-includes li::before { background: var(--gold); }
+
+    .tier-btn { width: 100%; text-align: center; }
+
+    /* ── IMPACT STATS BAND ── */
+    .impact-band {
+      background: #F2EAD8;
+      border-top: 1px solid rgba(200,169,106,0.1);
+      border-bottom: 1px solid rgba(200,169,106,0.1);
+      padding: 5rem 2rem;
+    }
+
+    .impact-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1.5rem;
+      margin-top: 3.5rem;
+    }
+
+    .impact-num {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 0.6rem;
+    }
+
+    .impact-desc {
+      font-size: 0.68rem;
+      line-height: 1.6;
+      color: var(--muted);
+      letter-spacing: 0.03em;
+    }
+
+    /* ── QUOTE BREAK ── */
+    .quote-break {
+      background: var(--charcoal);
+      padding: 6rem 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .quote-break::before {
+      content: '"';
+      position: absolute;
+      top: -0.2em;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Playfair Display', serif;
+      font-size: 20rem;
+      color: rgba(200,169,106,0.04);
+      line-height: 1;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .quote-break-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .quote-break blockquote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.5rem, 4vw, 2.6rem);
+      font-style: italic;
+      font-weight: 300;
+      color: var(--cream);
+      line-height: 1.5;
+      margin-bottom: 1.5rem;
+    }
+
+    .quote-attribution {
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* ── FORM ── */
+    .form-section {
+      background: #FDFAF5;
+      border-top: 1px solid rgba(200,169,106,0.1);
+    }
+
+    .form-inner { max-width: 680px; margin: 0 auto; }
+
+    .form-header { margin-bottom: 3rem; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem 1.5rem;
+    }
+
+    .form-group { display: flex; flex-direction: column; }
+    .form-group.full { grid-column: 1 / -1; }
+
+    label {
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+
+    input, select, textarea {
+      background: #FFFFFF;
+      border: 1px solid #DDD5C6;
+      color: #1A1511;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 300;
+      padding: 0.9rem 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+      width: 100%;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: rgba(200,169,106,0.45);
+    }
+    input::placeholder, textarea::placeholder {
+      color: rgba(112,107,98,0.6);
+    }
+
+    select {
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' viewBox='0 0 12 7'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23C8A96A' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      padding-right: 2.5rem;
+    }
+    select option { background: #FFFFFF; }
+
+    textarea { resize: vertical; min-height: 100px; line-height: 1.7; }
+
+    .form-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+    .form-check input[type="checkbox"] {
+      width: 16px; height: 16px; min-width: 16px;
+      padding: 0; margin-top: 3px;
+      cursor: pointer;
+      accent-color: var(--gold);
+    }
+    .form-check-label {
+      font-size: 0.74rem;
+      color: var(--muted);
+      text-transform: none;
+      letter-spacing: 0.01em;
+      line-height: 1.6;
+    }
+
+    .form-submit { margin-top: 2rem; text-align: center; }
+
+    .form-note {
+      margin-top: 1rem;
+      font-size: 0.68rem;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+      line-height: 1.7;
+    }
+
+    /* ── CONTACT ── */
+    .contact {
+      background: #F2EAD8;
+      padding: 5rem 2rem;
+      text-align: center;
+    }
+
+    .contact-inner { max-width: 480px; margin: 0 auto; }
+
+    .contact-details {
+      margin-top: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .contact-item {
+      font-size: 0.8rem;
+      color: var(--cream-dim);
+      letter-spacing: 0.04em;
+    }
+
+    .contact-item a {
+      color: var(--gold);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .contact-item a:hover { color: var(--gold-light); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--charcoal);
+      border-top: 1px solid rgba(200,169,106,0.1);
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.4rem;
+    }
+
+    .footer-tag {
+      font-size: 0.6rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+
+    .socials {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .social {
+      width: 36px; height: 36px;
+      border: 1px solid rgba(200,169,106,0.2);
+      display: flex; align-items: center; justify-content: center;
+      transition: border-color 0.2s, background 0.2s;
+      text-decoration: none;
+    }
+    .social:hover { border-color: var(--gold); background: rgba(200,169,106,0.07); }
+    .social svg { width: 14px; height: 14px; fill: var(--gold); }
+
+    .footer-legal {
+      font-size: 0.62rem;
+      color: rgba(112,107,98,0.6);
+      letter-spacing: 0.06em;
+    }
+    .footer-legal a { color: rgba(200,169,106,0.5); text-decoration: none; }
+    .footer-legal a:hover { color: var(--gold); }
+
+    /* ── REVEAL ── */
+    .rv {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+    .rv.in { opacity: 1; transform: translateY(0); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 960px) {
+      .why-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .why-stats { grid-template-columns: repeat(4, 1fr); }
+      .impact-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 820px) {
+      .tiers-grid { grid-template-columns: 1fr; max-width: 440px; margin: 0 auto; }
+      .steps { grid-template-columns: 1fr; gap: 2.5rem; }
+      .steps::before { display: none; }
+      .step { padding: 0; }
+    }
+    @media (max-width: 600px) {
+      section { padding: 5rem 1.25rem; }
+      nav { padding: 1.25rem 1.25rem; }
+      .why-stats { grid-template-columns: 1fr 1fr; }
+      .impact-grid { grid-template-columns: 1fr 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-group.full { grid-column: 1; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="https://behers.org.au" class="nav-brand">
+    <img src="BeHers_PrimaryLogo_Black.jpg" alt="Be Hers" />
+  </a>
+  <a href="#become-a-partner" class="nav-action">Become a partner</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+
+  <p class="hero-eyebrow">Be Hers Foundation &nbsp;|&nbsp; Partnership Opportunities</p>
+
+  <div style="opacity:0; animation: rise 1s cubic-bezier(0.22,1,0.36,1) 0.3s forwards; margin-bottom: 2rem;">
+    <img src="KTF_logo.png" alt="Key to Freedom" style="max-width: 720px; width: 90vw; display: block; margin: 0 auto;" />
+  </div>
+
+  <div class="hero-rule"></div>
+
+  <p class="hero-body">
+    Every woman deserves a safe place to begin again. Your partnership with Be Hers creates that place — funding trauma-informed care, safe spaces, and pathways from vulnerability to independence for women at risk of exploitation.
+  </p>
+
+  <div class="hero-cta">
+    <a href="#tiers" class="btn">Choose your key</a>
+  </div>
+
+</section>
+
+<!-- WHY IT MATTERS -->
+<section class="why">
+  <div class="why-inner">
+
+    <div>
+      <span class="label rv">Why it matters</span>
+      <h2 class="heading rv">Exploitation is closer<br><em>than we think.</em></h2>
+      <p class="body-text rv" style="margin-top: 1.25rem;">
+        Women experiencing vulnerability are often targeted precisely because they are vulnerable. Poverty, isolation, family violence, homelessness, and lack of opportunity are not just hardships — they are the conditions that enable exploitation.
+      </p>
+      <p class="body-text rv" style="margin-top: 1rem;">
+        This is why prevention matters. This is why safe spaces matter. This is why Be Hers exists.
+      </p>
+
+      <div class="why-stats">
+        <div class="stat-box rv">
+          <div class="stat-num">32%</div>
+          <div class="stat-label">of Tasmanian women have experienced violence, emotional abuse, or economic abuse</div>
+        </div>
+        <div class="stat-box rv">
+          <div class="stat-num">65%</div>
+          <div class="stat-label">increase in family violence incidents reported across the state</div>
+        </div>
+        <div class="stat-box rv">
+          <div class="stat-num">90%</div>
+          <div class="stat-label">of identified victim-survivors of modern slavery in Australia are female</div>
+        </div>
+        <div class="stat-box rv">
+          <div class="stat-num">39%</div>
+          <div class="stat-label">of people experiencing homelessness are aged 0 to 24</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="why-quote">
+      <span class="label rv">Our journey</span>
+      <p class="pull-quote rv">"Every woman deserves support before crisis becomes catastrophe."</p>
+      <p class="body-text rv">
+        The Be Hers Hub exists to interrupt the cycle before it becomes crisis — a long-term, trauma-informed wrap-around support space designed specifically for women vulnerable to violence and exploitation.
+      </p>
+
+      <div class="cycle-row rv" style="margin-top: 2rem;">
+        <span class="cycle-step">Crisis</span>
+        <span class="cycle-arrow">→</span>
+        <span class="cycle-step">Safety</span>
+        <span class="cycle-arrow">→</span>
+        <span class="cycle-step">Healing</span>
+        <span class="cycle-arrow">→</span>
+        <span class="cycle-step">Employment</span>
+        <span class="cycle-arrow">→</span>
+        <span class="cycle-step">Independence</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="how-inner">
+    <span class="label rv">The process</span>
+    <h2 class="heading rv">How it <em>works</em></h2>
+
+    <div class="steps" style="margin-top: 4rem;">
+
+      <div class="step rv">
+        <div class="step-num">1</div>
+        <h3 class="step-title">Choose your key</h3>
+        <p class="step-desc">Select the partnership tier that aligns with your commitment — Bronze, Silver, or Gold. Each represents a 12-month pledge that directly funds Be Hers programs.</p>
+      </div>
+
+      <div class="step rv">
+        <div class="step-num">2</div>
+        <h3 class="step-title">Make your pledge</h3>
+        <p class="step-desc">Complete the form below to confirm your partnership. You will receive a confirmation email and tax receipt. All donations over $2 are tax deductible.</p>
+      </div>
+
+      <div class="step rv">
+        <div class="step-num">3</div>
+        <h3 class="step-title">Share your story</h3>
+        <p class="step-desc">Tell the people in your world why you chose to act. Every conversation you start creates ripples. Your key could unlock the door for the next woman who needs it.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TIER CARDS -->
+<section class="tiers" id="tiers">
+  <div class="tiers-inner">
+
+    <div class="tiers-header">
+      <span class="label rv">Partnership opportunities</span>
+      <h2 class="heading rv">Choose your <em>key</em></h2>
+      <p class="tiers-note rv">12-month commitment &nbsp;|&nbsp; All partnerships are tax deductible</p>
+    </div>
+
+    <div class="tiers-grid">
+
+      <!-- BRONZE -->
+      <div class="tier-card bronze rv">
+
+        <svg class="tier-icon" width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="14" cy="14" r="9.5" stroke="#CD8E4A" stroke-width="1.5"/>
+          <circle cx="14" cy="14" r="5" stroke="#CD8E4A" stroke-width="1"/>
+          <circle cx="14" cy="14" r="1.8" fill="#CD8E4A"/>
+          <path d="M22 13.2H40" stroke="#CD8E4A" stroke-width="1.75" stroke-linecap="round"/>
+          <path d="M36 15V19" stroke="#CD8E4A" stroke-width="1.75" stroke-linecap="round"/>
+          <path d="M31 15V18" stroke="#CD8E4A" stroke-width="1.75" stroke-linecap="round"/>
+        </svg>
+
+        <h3 class="tier-name bronze">Bronze Partner</h3>
+        <p class="tier-cadence">12-month commitment</p>
+        <div class="tier-price"><sup>$</sup>5,000</div>
+        <p class="tier-cadence" style="margin-top:0.25rem;">per year</p>
+        <div class="tier-divider"></div>
+
+        <p class="tier-supports">Supports the Be Hers Hub</p>
+
+        <p class="tier-pledge">"I pledge to help create safe spaces and early intervention for women at risk."</p>
+
+        <ul class="tier-includes">
+          <li>Safe space and open Hub sessions</li>
+          <li>Health and wellness programs</li>
+          <li>Community pantry access</li>
+          <li>Sewing connection groups</li>
+          <li>One-on-one and youth mentoring</li>
+          <li>Community connection programs</li>
+          <li>Named as a Founding Partner</li>
+        </ul>
+
+        <button class="btn btn-bronze tier-btn" onclick="selectTier('Bronze Partner — $5,000/year')">Choose this key</button>
+      </div>
+
+      <!-- SILVER -->
+      <div class="tier-card silver rv">
+
+        <svg class="tier-icon" width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="14" cy="14" r="9.5" stroke="#BFC0C4" stroke-width="1.5"/>
+          <circle cx="14" cy="14" r="5" stroke="#BFC0C4" stroke-width="1"/>
+          <circle cx="14" cy="14" r="1.8" fill="#BFC0C4"/>
+          <path d="M22 13.2H40" stroke="#BFC0C4" stroke-width="1.75" stroke-linecap="round"/>
+          <path d="M36 15V19" stroke="#BFC0C4" stroke-width="1.75" stroke-linecap="round"/>
+          <path d="M31 15V18" stroke="#BFC0C4" stroke-width="1.75" stroke-linecap="round"/>
+        </svg>
+
+        <h3 class="tier-name silver">Silver Partner</h3>
+        <p class="tier-cadence">12-month commitment</p>
+        <div class="tier-price"><sup>$</sup>10,000</div>
+        <p class="tier-cadence" style="margin-top:0.25rem;">per year</p>
+        <div class="tier-divider"></div>
+
+        <p class="tier-supports">Supports Be Hers Haven</p>
+
+        <p class="tier-pledge">"I pledge to support women navigating crisis — with care, dignity, and a path forward."</p>
+
+        <ul class="tier-includes">
+          <li>Everything in Bronze</li>
+          <li>Free ongoing counselling and referrals</li>
+          <li>Care coordination and safety planning</li>
+          <li>Parenting programs and group therapy</li>
+          <li>Emergency support and legal referrals</li>
+          <li>Housing and service navigation</li>
+          <li>Named in annual impact report</li>
+        </ul>
+
+        <button class="btn btn-silver tier-btn" onclick="selectTier('Silver Partner — $10,000/year')">Choose this key</button>
+      </div>
+
+      <!-- GOLD -->
+      <div class="tier-card gold rv">
+        <div class="tier-badge">Most Impactful</div>
+
+        <svg class="tier-icon" width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="14" cy="14" r="9.5" stroke="#C8A96A" stroke-width="1.5"/>
+          <circle cx="14" cy="14" r="5" stroke="#C8A96A" stroke-width="1"/>
+          <circle cx="14" cy="14" r="1.8" fill="#C8A96A"/>
+          <path d="M22 13.2H40" stroke="#C8A96A" stroke-width="1.75" stroke-linecap="round"/>
+          <path d="M36 15V19" stroke="#C8A96A" stroke-width="1.75" stroke-linecap="round"/>
+          <path d="M31 15V18" stroke="#C8A96A" stroke-width="1.75" stroke-linecap="round"/>
+          <!-- extra flourish on gold key -->
+          <path d="M9.5 4.5 Q14 2 18.5 4.5" stroke="#C8A96A" stroke-width="0.75" fill="none" opacity="0.6"/>
+          <path d="M9.5 23.5 Q14 26 18.5 23.5" stroke="#C8A96A" stroke-width="0.75" fill="none" opacity="0.6"/>
+        </svg>
+
+        <h3 class="tier-name gold">Gold Partner</h3>
+        <p class="tier-cadence">12-month commitment</p>
+        <div class="tier-price"><sup>$</sup>20,000</div>
+        <p class="tier-cadence" style="margin-top:0.25rem;">per year</p>
+        <div class="tier-divider"></div>
+
+        <p class="tier-supports">Supports Be Hers Haven</p>
+
+        <p class="tier-pledge">"I pledge to help women move from survival mode to safety, from isolation to belonging, and from vulnerability to freedom."</p>
+
+        <ul class="tier-includes">
+          <li>Everything in Silver</li>
+          <li>Accredited TAFE training partnerships</li>
+          <li>Employment readiness pathways</li>
+          <li>Dream Free Social Enterprise support</li>
+          <li>VIP invitation to Be Hers events</li>
+          <li>Private briefing with the Be Hers team</li>
+          <li>Named as a Founding Gold Partner on the Freedom Wall</li>
+        </ul>
+
+        <button class="btn tier-btn" onclick="selectTier('Gold Partner — $20,000/year')">Choose this key</button>
+      </div>
+
+    </div>
+
+    <p class="tiers-note rv" style="margin-top: 2.5rem; text-align: center;">
+      Other ways to give: Monthly pledge &nbsp;|&nbsp; EOFY donation &nbsp;|&nbsp; In-kind support<br/>
+      Contact <a href="mailto:melody@behers.org.au" style="color: var(--gold); text-decoration: none;">melody@behers.org.au</a> to discuss a Platinum partnership ($50,000+/year).
+    </p>
+
+  </div>
+</section>
+
+<!-- IMPACT STATS -->
+<section class="impact-band">
+  <div class="impact-inner">
+    <span class="label rv">Our impact so far</span>
+    <h2 class="heading rv">Real change. <em>Real women.</em></h2>
+
+    <div class="impact-grid">
+      <div class="impact-item rv">
+        <div class="impact-num">3,777+</div>
+        <div class="impact-desc">hours of direct support delivered</div>
+      </div>
+      <div class="impact-item rv">
+        <div class="impact-num">297</div>
+        <div class="impact-desc">women supported through our programs</div>
+      </div>
+      <div class="impact-item rv">
+        <div class="impact-num">2,125+</div>
+        <div class="impact-desc">mentoring hours delivered</div>
+      </div>
+      <div class="impact-item rv">
+        <div class="impact-num">85%</div>
+        <div class="impact-desc">of women reported reduced isolation</div>
+      </div>
+      <div class="impact-item rv">
+        <div class="impact-num">100%</div>
+        <div class="impact-desc">improved wellbeing awareness</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE BREAK -->
+<section class="quote-break">
+  <div class="quote-break-inner">
+    <blockquote class="rv">"Together, we can help women move from survival mode to safety, from isolation to belonging, and from vulnerability to freedom."</blockquote>
+    <p class="quote-attribution rv">Be Hers Foundation</p>
+  </div>
+</section>
+
+<!-- PLEDGE FORM -->
+<section class="form-section" id="become-a-partner">
+  <div class="form-inner">
+    <div class="form-header">
+      <span class="label rv">Become a founding member</span>
+      <h2 class="heading rv">Your key. <em>Your commitment.</em></h2>
+      <p class="body-text rv" style="margin-top: 1.25rem;">
+        Complete the form below to register your interest. A member of the Be Hers team will be in touch to confirm your partnership details and issue your tax receipt.
+      </p>
+    </div>
+
+    <form id="pledgeForm" onsubmit="handleSubmit(event)">
+      <div class="form-grid">
+
+        <div class="form-group rv">
+          <label for="first">First name</label>
+          <input type="text" id="first" name="first" placeholder="Your first name" required />
+        </div>
+
+        <div class="form-group rv">
+          <label for="last">Last name</label>
+          <input type="text" id="last" name="last" placeholder="Your last name" required />
+        </div>
+
+        <div class="form-group rv">
+          <label for="email">Email address</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required />
+        </div>
+
+        <div class="form-group rv">
+          <label for="phone">Phone <span style="text-transform:none;font-size:0.55rem;color:var(--muted);letter-spacing:0;">(optional)</span></label>
+          <input type="tel" id="phone" name="phone" placeholder="+61 4xx xxx xxx" />
+        </div>
+
+        <div class="form-group rv">
+          <label for="org">Organisation <span style="text-transform:none;font-size:0.55rem;color:var(--muted);letter-spacing:0;">(optional)</span></label>
+          <input type="text" id="org" name="org" placeholder="Company or organisation name" />
+        </div>
+
+        <div class="form-group rv">
+          <label for="tier">Key selection</label>
+          <select id="tier" name="tier" required>
+            <option value="" disabled selected>Select your key</option>
+            <option value="Bronze Partner — $5,000/year">Bronze Partner — $5,000/year</option>
+            <option value="Silver Partner — $10,000/year">Silver Partner — $10,000/year</option>
+            <option value="Gold Partner — $20,000/year">Gold Partner — $20,000/year</option>
+            <option value="Other">Other — I would like to discuss</option>
+          </select>
+        </div>
+
+        <div class="form-group full rv">
+          <label for="message">Why are you choosing this key? <span style="text-transform:none;font-size:0.55rem;color:var(--muted);letter-spacing:0;">(optional)</span></label>
+          <textarea id="message" name="message" placeholder="Share your reason — your words may inspire others."></textarea>
+        </div>
+
+        <div class="form-group full rv">
+          <div class="form-check">
+            <input type="checkbox" id="updates" name="updates" />
+            <label for="updates" class="form-check-label">I agree to receive updates from Be Hers about their work, events, and impact stories.</label>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="form-submit rv">
+        <button type="submit" class="btn">Register my partnership</button>
+        <p class="form-note">
+          All donations over $2 are tax deductible. Be Hers is a registered Australian charity.<br/>
+          Our team will be in touch within 2 business days to confirm your partnership.
+        </p>
+      </div>
+
+    </form>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact">
+  <div class="contact-inner">
+    <span class="label rv">Get in touch</span>
+    <h2 class="heading rv" style="font-size: 2rem;">Questions? We would love to hear from you.</h2>
+    <div class="contact-details">
+      <p class="contact-item rv"><a href="mailto:melody@behers.org.au">melody@behers.org.au</a></p>
+      <p class="contact-item rv"><a href="tel:0421489924">0421 489 924</a></p>
+      <p class="contact-item rv"><a href="https://behers.org.au" target="_blank" rel="noopener">behers.org.au</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p class="footer-logo">Be Hers</p>
+  <p class="footer-tag">Change Lives. End Slavery.</p>
+
+  <div class="socials">
+    <a href="https://www.instagram.com/behers" class="social" aria-label="Instagram" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" fill="var(--char-mid)"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="var(--char-mid)" stroke-width="2" stroke-linecap="round"/></svg>
+    </a>
+    <a href="https://www.facebook.com/behersfoundation" class="social" aria-label="Facebook" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+    </a>
+    <a href="https://www.linkedin.com/company/behers" class="social" aria-label="LinkedIn" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+    </a>
+  </div>
+
+  <p class="footer-legal">
+    Registered Australian Charity &nbsp;|&nbsp; <a href="https://behers.org.au" target="_blank" rel="noopener">behers.org.au</a> &nbsp;|&nbsp; &copy; 2026 Be Hers. All rights reserved.
+  </p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const els = document.querySelectorAll('.rv');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('in'), i * 70);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  els.forEach(el => io.observe(el));
+
+  // Pre-fill tier from card buttons
+  function selectTier(val) {
+    document.getElementById('tier').value = val;
+    document.getElementById('become-a-partner').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  // Form submit
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('[type="submit"]');
+    btn.textContent = 'Thank you — we will be in touch shortly.';
+    btn.disabled = true;
+    btn.style.opacity = '0.65';
+    btn.style.cursor = 'default';
+  }
+</script>
+
+</body>
+</html>
